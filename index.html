@@ -54,9 +54,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 
 <main>
   <div class="filters" role="group" aria-label="Filter by subject">
-    <button type="button" data-filter="All" aria-pressed="true">All</button>
-    <button type="button" data-filter="Maths" aria-pressed="false">Maths</button>
-    <button type="button" data-filter="Physics" aria-pressed="false">Physics</button>
+    <button type="button" data-filter="Të gjitha" aria-pressed="true">Të gjitha</button>
+    <button type="button" data-filter="Matematikë" aria-pressed="false">Matematikë</button>
+    <button type="button" data-filter="Fizikë" aria-pressed="false">Fizikë</button>
   </div>
   <div class="grid" id="grid"></div>
 </main>
@@ -104,7 +104,7 @@ function render(filter) {
     card.appendChild(el("h2", "", s.title));
     card.appendChild(el("p", "", s.description));
     var actions = el("div", "actions");
-    actions.appendChild(link("Download PDF", s.pdf, "pdf"));
+    actions.appendChild(link("Shkarko PDF", s.pdf, "pdf"));
     if (s.tex) actions.appendChild(link("TeX source", s.tex, "alt"));
     if (s.video) actions.appendChild(link("Watch video", s.video, "alt"));
     card.appendChild(actions);
