@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="sq">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teorema – Maths and physics scripts</title>
-<meta name="description" content="Free maths and physics lecture scripts as PDF, with the TeX source.">
+<title>Teorema – Materiale për matematikë dhe fizikë</title>
+<meta name="description" content="Materiale shtesë falas për matematikë dhe fizikë në format PDF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -46,14 +46,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <header>
   <h1 class="brand">TEOREMA</h1>
   <div class="tag">MATEMATIKË · FIZIKË</div>
-  <p class="intro"> Këtu gjen materiale shtesë. Materialet ripërditësohen vazhdimisht. Shkarko PDF më poshtë. </p>
+  <p class="intro">Këtu gjen materiale shtesë. Materialet ripërditësohen vazhdimisht. Shkarko PDF më poshtë.</p>
   <div class="links">
     <a class="btn btn-primary" href="https://www.youtube.com/@TeoremaShqip">Na ndiq në YouTube</a>
   </div>
 </header>
 
 <main>
-  <div class="filters" role="group" aria-label="Filter by subject">
+  <div class="filters" role="group" aria-label="Filtro sipas lëndës">
     <button type="button" data-filter="Të gjitha" aria-pressed="true">Të gjitha</button>
     <button type="button" data-filter="Matematikë" aria-pressed="false">Matematikë</button>
     <button type="button" data-filter="Fizikë" aria-pressed="false">Fizikë</button>
@@ -62,7 +62,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 </main>
 
 <footer>
-  <p>Scripts are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: free to share and adapt with credit, not for commercial use.</p>
   <p>© Teorema</p>
 </footer>
 </div>
@@ -70,14 +69,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <script>
 /* ============================================================
    EDIT HERE: one block per script. Copy a block to add another.
-   subject: "Matematikë" or "Fizikë"
-   pdf:     path to the PDF inside your repository (e.g. "pdfs/my-script.pdf")
+   subject: "Matematikë" or "Fizikë" (exactly like this)
+   pdf:     path to the PDF inside your repository (e.g. "analysis.pdf")
    tex:     path to the .tex source (or "" to hide the button)
    video:   YouTube link to the matching video (or "" to hide the button)
    ============================================================ */
 var SCRIPTS = [
-  { subject: "Matematikë",   title: "Analizë matematike", description: "Logjika matematike, vargjet, seritë etj.", pdf: "analysis.pdf", tex: "tex/example-1.tex", video: "" },
-  { subject: "Physics", title: "Example script title 2", description: "One or two sentences about what this script covers.", pdf: "pdfs/example-2.pdf", tex: "tex/example-2.tex", video: "" }
+  { subject: "Matematikë", title: "Analizë matematike", description: "Logjika matematike, vargjet, seritë etj.", pdf: "analysis.pdf", tex: "", video: "" }
 ];
 /* ============================================================ */
 
@@ -105,8 +103,8 @@ function render(filter) {
     card.appendChild(el("p", "", s.description));
     var actions = el("div", "actions");
     actions.appendChild(link("Shkarko PDF", s.pdf, "pdf"));
-    if (s.tex) actions.appendChild(link("TeX source", s.tex, "alt"));
-    if (s.video) actions.appendChild(link("Watch video", s.video, "alt"));
+    if (s.tex) actions.appendChild(link("Kodi TeX", s.tex, "alt"));
+    if (s.video) actions.appendChild(link("Shiko videon", s.video, "alt"));
     card.appendChild(actions);
     grid.appendChild(card);
   });
@@ -120,7 +118,7 @@ document.querySelectorAll(".filters button").forEach(function (b) {
     render(b.getAttribute("data-filter"));
   });
 });
-render("All");
+render("Të gjitha");
 </script>
 </body>
 </html>
